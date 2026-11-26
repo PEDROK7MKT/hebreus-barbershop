@@ -180,7 +180,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #5B
 <button id="openCat" style="font:800 19px Inter,sans-serif;background:#1FA463;color:#fff;border:0;padding:22px 44px;border-radius:999px;cursor:pointer;min-height:44px;box-shadow:0 12px 26px rgba(31,164,99,.35)">Ver catálogo com preços</button>
 <span style="font-size:14px;color:#5A6480">Assinantes do Club têm 10% de desconto nos serviços adicionais.</span>
 </div>
-<div id="cat" hidden style="position:fixed;inset:0;z-index:50;background:rgba(6,18,58,.72);display:flex;align-items:center;justify-content:center;padding:16px">
+<div id="cat" style="position:fixed;inset:0;z-index:50;background:rgba(6,18,58,.72);display:none;align-items:center;justify-content:center;padding:16px">
 <div role="dialog" aria-label="Catálogo de serviços" style="background:#fff;border-radius:24px;width:100%;max-width:620px;max-height:88vh;overflow-y:auto;padding:28px 28px 24px;box-sizing:border-box">
 <div style="display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:8px">
 <div><div style="font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-transform:uppercase;color:#0A2FB8;line-height:1">Catálogo de serviços</div><div style="font-size:14px;color:#5A6480;margin-top:6px">Hebreus Barbershop</div></div>
@@ -331,11 +331,11 @@ const ids=['servicos','barbeiros','clube','galeria','avaliacoes','visitar'];
 function spy(){let c='inicio';for(const id of ids){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=140)c=id}mark(c)}
 addEventListener('scroll',spy,{passive:true});spy();
 const cat=document.getElementById('cat');
-document.getElementById('openCat').addEventListener('click',()=>{cat.hidden=false;document.body.style.overflow='hidden'});
-function close(){cat.hidden=true;document.body.style.overflow=''}
+document.getElementById('openCat').addEventListener('click',()=>{cat.style.display='flex';document.body.style.overflow='hidden'});
+function close(){cat.style.display='none';document.body.style.overflow=''}
 document.getElementById('closeCat').addEventListener('click',close);
 cat.addEventListener('click',e=>{if(e.target===cat)close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!cat.hidden)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cat.style.display!=='none')close()});
 }
 </script>
 </body>
